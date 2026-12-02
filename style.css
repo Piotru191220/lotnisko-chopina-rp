@@ -1,0 +1,199 @@
+
+/* =================================
+   LOTNISKO CHOPINA WARSZAWA | RP
+   STYLE STRONY
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f5f9;
+    color: #172b45;
+}
+
+/* NAWIGACJA */
+
+header {
+    background: #102d50;
+    color: white;
+    min-height: 85px;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    font-size: 11px;
+    color: #b7cce3;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #71b7ff;
+}
+
+/* BANER GŁÓWNY */
+
+.hero {
+    min-height: 440px;
+    padding: 100px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 29, 53, 0.95),
+            rgba(9, 29, 53, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e0eaf5;
+}
+
+/* PRZYCISKI */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-block;
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #0e5eac;
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background: transparent;
+    border: 1px solid white;
+}
+
+.button.secondary:hover {
+    background: white;
+    color: #102d50;
+}
+
+/* SEKCJE */
+
+section:not(.hero) {
+    background: white;
+    margin: 35px auto;
+    padding: 40px;
+    width: 88%;
+    max-width: 1300px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    color: #102d50;
+    font-size: 27px;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e8edf3;
+}
+
+section p {
+    color: #607087;
+    line-height: 1.7;
+}
+
+/* STOPKA */
+
+footer {
+    background: #102d50;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 60px;
+}
+
+footer p {
+    color: #c4d4e5;
+    margin: 7px;
+    font-size: 13px;
+}
+
+/* TELEFONY */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    section:not(.hero) {
+        width: 92%;
+        padding: 25px;
+    }
+}
