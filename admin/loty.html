@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zarządzanie lotami | Lotnisko Chopina RP</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        LOTNISKO CHOPINA
+        <span>ZARZĄDZANIE LOTAMI</span>
+    </div>
+
+    <nav>
+        <a href="panel.html">Powrót do panelu</a>
+    </nav>
+</header>
+
+<main>
+
+    <section>
+        <h1>Zarządzanie lotami</h1>
+        <p>Dodawaj i zarządzaj przylotami oraz odlotami.</p>
+    </section>
+
+    <section>
+        <h2>Dodaj nowy lot</h2>
+
+        <form id="flightForm">
+
+            <label for="flightNumber">Numer lotu</label>
+            <input id="flightNumber" type="text" placeholder="np. LO123" required>
+
+            <label for="airline">Linia lotnicza</label>
+            <input id="airline" type="text" placeholder="np. LOT Polish Airlines" required>
+
+            <label for="destination">Kierunek / miasto</label>
+            <input id="destination" type="text" placeholder="np. Londyn" required>
+
+            <label for="flightTime">Godzina</label>
+            <input id="flightTime" type="time" required>
+
+            <label for="flightType">Rodzaj lotu</label>
+            <select id="flightType" required>
+                <option value="arrival">Przylot</option>
+                <option value="departure">Odlot</option>
+            </select>
+
+            <label for="terminal">Terminal</label>
+            <input id="terminal" type="text" placeholder="np. A" required>
+
+            <label for="gate">Brama</label>
+            <input id="gate" type="text" placeholder="np. 12">
+
+            <label for="flightStatus">Status</label>
+            <select id="flightStatus" required>
+                <option value="Planowy">Planowy</option>
+                <option value="Odprawa">Odprawa</option>
+                <option value="Boarding">Boarding</option>
+                <option value="Opóźniony">Opóźniony</option>
+                <option value="Wylądował">Wylądował</option>
+                <option value="Odleciał">Odleciał</option>
+                <option value="Odwołany">Odwołany</option>
+            </select>
+
+            <button type="submit" class="button">
+                Dodaj lot
+            </button>
+
+            <p id="flightMessage"></p>
+
+        </form>
+    </section>
+
+    <section>
+        <h2>Lista dodanych lotów</h2>
+        <div id="flightList">
+            Ładowanie lotów...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Lotnisko Chopina Warszawa | RP</p>
+</footer>
+
+<script type="module" src="loty.js"></script>
+
+</body>
+</html>
