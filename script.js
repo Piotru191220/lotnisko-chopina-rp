@@ -42,6 +42,40 @@ async function pobierzLotyPubliczne() {
 
         arrivalFlights.replaceChildren();
         departureFlights.replaceChildren();
+        function dodajNaglowek(kontener) {
+
+    const naglowek = document.createElement("div");
+
+    naglowek.style.display = "grid";
+    naglowek.style.gridTemplateColumns = "90px 1.5fr 1.2fr 75px 75px 75px 110px";
+    naglowek.style.gap = "15px";
+    naglowek.style.padding = "12px 18px";
+    naglowek.style.fontWeight = "bold";
+    naglowek.style.color = "#102d50";
+    naglowek.style.borderBottom = "2px solid #d5dce5";
+
+    [
+        "LOT",
+        "LINIA",
+        "KIERUNEK",
+        "GODZ.",
+        "TERMINAL",
+        "BRAMA",
+        "STATUS"
+    ].forEach((tekst) => {
+
+        const pole = document.createElement("span");
+        pole.textContent = tekst;
+        naglowek.appendChild(pole);
+
+    });
+
+    kontener.appendChild(naglowek);
+
+}
+
+dodajNaglowek(arrivalFlights);
+dodajNaglowek(departureFlights);
 
         let liczbaPrzylotow = 0;
         let liczbaOdlotow = 0;
