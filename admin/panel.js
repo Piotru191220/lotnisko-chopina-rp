@@ -69,7 +69,7 @@ logoutButton.addEventListener("click", async () => {
 // =====================================
 
 document.getElementById("flightsButton").addEventListener("click", () => {
-    alert("Moduł zarządzania lotami przygotujemy w następnym etapie.");
+    window.location.href = "loty.html";
 });
 
 document.getElementById("staffButton").addEventListener("click", () => {
