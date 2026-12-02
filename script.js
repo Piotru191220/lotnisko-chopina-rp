@@ -1,45 +1,30 @@
 
+import { auth, db } from "./js/firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 // =====================================
 // LOTNISKO CHOPINA WARSZAWA | RP
-// GŁÓWNY SKRYPT
+// POŁĄCZENIE Z FIREBASE
 // =====================================
 
-document.addEventListener("DOMContentLoaded", function () {
+console.log("LOTNISKO CHOPINA WARSZAWA | RP");
 
-    console.log("Lotnisko Chopina Warszawa | RP");
-    console.log("Strona została poprawnie uruchomiona.");
+console.log("Firebase został załadowany.");
 
-    // Aktualny rok w stopce
+onAuthStateChanged(auth, (user) => {
 
-    const stopka = document.querySelector("footer p");
-
-    if (stopka) {
-        stopka.textContent =
-            "© " + new Date().getFullYear() +
-            " Lotnisko Chopina Warszawa | RP";
+    if (user) {
+        console.log("Zalogowany użytkownik:", user.email);
+    } else {
+        console.log("Brak zalogowanego użytkownika.");
     }
 
-    // Płynne przewijanie strony
-
-    document.querySelectorAll('nav a[href^="#"]').forEach(link => {
-
-        link.addEventListener("click", function (event) {
-
-            const sekcja = document.querySelector(
-                this.getAttribute("href")
-            );
-
-            if (sekcja) {
-                event.preventDefault();
-
-                sekcja.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
-
-        });
-
-    });
-
 });
+
+// Sprawdzenie dostępności połączenia
+if (auth && db) {
+    console.log("System Firebase jest gotowy.");
+}
