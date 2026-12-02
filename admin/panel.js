@@ -14,7 +14,7 @@ import {
 const adminStatus = document.getElementById("adminStatus");
 const logoutButton = document.getElementById("logoutButton");
 
-const adminUID = "TUTAJ_WKLEJ_UID_ADMINA";
+const adminUID = "tpBMLNwR86XYpzQSDNRsHlZbBOA3";
 
 // =====================================
 // SPRAWDZANIE DOSTĘPU
