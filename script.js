@@ -1,30 +1,124 @@
 
-import { auth, db } from "./js/firebase.js";
+import { db } from "./js/firebase.js";
 
 import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    collection,
+    getDocs,
+    query,
+    orderBy
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // =====================================
-// LOTNISKO CHOPINA WARSZAWA | RP
-// POŁĄCZENIE Z FIREBASE
+// ROK W STOPCE
 // =====================================
 
-console.log("LOTNISKO CHOPINA WARSZAWA | RP");
+const footerYear = document.getElementById("footerYear");
 
-console.log("Firebase został załadowany.");
+if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+}
 
-onAuthStateChanged(auth, (user) => {
+// =====================================
+// TABLICE LOTÓW
+// =====================================
 
-    if (user) {
-        console.log("Zalogowany użytkownik:", user.email);
-    } else {
-        console.log("Brak zalogowanego użytkownika.");
+async function pobierzLotyPubliczne() {
+
+    const arrivalFlights = document.getElementById("arrivalFlights");
+    const departureFlights = document.getElementById("departureFlights");
+
+    if (!arrivalFlights || !departureFlights) {
+        return;
     }
 
-});
+    try {
 
-// Sprawdzenie dostępności połączenia
-if (auth && db) {
-    console.log("System Firebase jest gotowy.");
+        const lotyQuery = query(
+            collection(db, "flights"),
+            orderBy("time")
+        );
+
+        const wynik = await getDocs(lotyQuery);
+
+        arrivalFlights.replaceChildren();
+        departureFlights.replaceChildren();
+
+        let liczbaPrzylotow = 0;
+        let liczbaOdlotow = 0;
+
+        wynik.forEach((lotDoc) => {
+
+            const lot = lotDoc.data();
+
+            const wiersz = document.createElement("div");
+            wiersz.className = "flight-row";
+
+            const dane = [
+                lot.flightNumber || "—",
+                lot.airline || "—",
+                lot.destination || "—",
+                lot.time || "—",
+                lot.terminal || "—",
+                lot.gate || "—",
+                lot.status || "Planowy"
+            ];
+
+            dane.forEach((wartosc) => {
+
+                const pole = document.createElement("span");
+                pole.textContent = wartosc;
+                wiersz.appendChild(pole);
+
+            });
+
+            if (lot.type === "arrival") {
+                arrivalFlights.appendChild(wiersz);
+                liczbaPrzylotow++;
+            }
+
+            if (lot.type === "departure") {
+                departureFlights.appendChild(wiersz);
+                liczbaOdlotow++;
+            }
+
+        });
+
+        if (liczbaPrzylotow === 0) {
+            arrivalFlights.textContent = "Brak zaplanowanych przylotów.";
+        }
+
+        if (liczbaOdlotow === 0) {
+            departureFlights.textContent = "Brak zaplanowanych odlotów.";
+        }
+
+    } catch (error) {
+
+        console.error("Błąd pobierania lotów:", error);
+
+        arrivalFlights.textContent = "Nie udało się pobrać przylotów.";
+        departureFlights.textContent = "Nie udało się pobrać odlotów.";
+
+    }
+
 }
+
+pobierzLotyPubliczne();
+
+// =====================================
+// NAWIGACJA
+// =====================================
+
+document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+        const target = document.querySelector(link.getAttribute("href"));
+
+        if (target) {
+            event.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+
+    });
+
+});
