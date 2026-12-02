@@ -51,7 +51,18 @@ async function pobierzLotyPubliczne() {
             const lot = lotDoc.data();
 
             const wiersz = document.createElement("div");
-            wiersz.className = "flight-row";
+wiersz.className = "flight-row";
+
+wiersz.style.display = "grid";
+wiersz.style.gridTemplateColumns = "90px 1.5fr 1.2fr 75px 75px 75px 110px";
+wiersz.style.gap = "15px";
+wiersz.style.alignItems = "center";
+wiersz.style.padding = "18px";
+wiersz.style.marginBottom = "10px";
+wiersz.style.background = "#102d50";
+wiersz.style.color = "#ffffff";
+wiersz.style.borderRadius = "8px";
+wiersz.style.fontSize = "14px";
 
             const dane = [
                 lot.flightNumber || "—",
