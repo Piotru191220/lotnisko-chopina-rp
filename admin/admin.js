@@ -21,7 +21,7 @@ const loginMessage = document.getElementById("loginMessage");
 
 async function sprawdzAdministratora(user) {
 
-    const adminUID = "TUTAJ_WKLEJ_UID_ADMINA";
+    const adminUID = "tpBMLNwR86XYpzQSDNRsHlZbBOA3";
 
     if (user.uid !== adminUID) {
         await signOut(auth);
