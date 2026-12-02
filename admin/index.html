@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel administratora | Lotnisko Chopina RP</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            LOTNISKO CHOPINA
+            <span>PANEL ADMINISTRATORA</span>
+        </div>
+
+        <nav>
+            <a href="../index.html">Strona główna</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-login">
+
+            <h2>Panel administratora</h2>
+
+            <p>Zaloguj się, aby zarządzać systemem lotniska.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Adres e-mail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="admin@example.com"
+                    required
+                >
+
+                <label for="password">Hasło</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Wprowadź hasło"
+                    required
+                >
+
+                <button type="submit" class="button">
+                    Zaloguj się
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Lotnisko Chopina Warszawa | RP</p>
+        <p>System administracyjny</p>
+    </footer>
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+</html>
