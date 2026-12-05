@@ -652,3 +652,52 @@ header {
     font-size: 13px;
     line-height: 1.6;
 }
+
+
+
+
+/* FAQ - PYTANIA I ODPOWIEDZI */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #e1e8f0;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    padding: 15px;
+    color: #172b4d;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.faq-item summary:hover {
+    background: #f0f6fc;
+    color: #075a9c;
+}
+
+.faq-item[open] summary {
+    color: #075a9c;
+    background: #f0f6fc;
+}
+
+.faq-item p {
+    margin: 0;
+    padding: 0 15px 16px;
+    color: #596b80;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.faq-item[open] p {
+    animation: bugFormAppear 0.3s ease-out;
+}
