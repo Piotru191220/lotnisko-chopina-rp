@@ -3,7 +3,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/fireba
 
 import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBDv5_de1gWtPGwLeShFOR5HiewIclKDGw",
@@ -18,5 +23,6 @@ const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+export { collection, addDoc, serverTimestamp };
 
 console.log("Firebase połączony!");
