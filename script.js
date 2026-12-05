@@ -7,7 +7,6 @@ import {
 } from "./js/firebase.js";
 
 import {
-    collection,
     getDocs,
     query,
     orderBy
