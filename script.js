@@ -277,12 +277,13 @@ if (bugReportForm) {
         message.textContent = "";
 
         try {
-            await addDoc(collection(db, "zgloszenia"), {
-                subject,
-                description,
-                ...(email ? { email } : {}),
-                createdAt: serverTimestamp()
-            });
+await addDoc(collection(db, "zgloszenia"), {
+    subject,
+    description,
+    ...(email ? { email } : {}),
+    status: "oczekuje",
+    createdAt: serverTimestamp()
+});
 
             message.textContent = "Dziękujemy! Zgłoszenie zostało wysłane.";
             bugReportForm.reset();
