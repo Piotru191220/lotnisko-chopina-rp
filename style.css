@@ -394,3 +394,85 @@ header {
 .help-card[open] {
     border-left-color: #244b75;
 }
+
+
+
+/* =====================================
+   FORMULARZ ZGŁASZANIA BŁĘDÓW
+===================================== */
+
+#bugReportForm {
+    margin-top: 24px;
+    padding: 25px;
+    background: #f7f9fc;
+    border: 1px solid #e1e8f0;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#bugReportForm label {
+    margin-top: 10px;
+    color: #172b4d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#bugReportForm input,
+#bugReportForm textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d5deea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #172b4d;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#bugReportForm input:focus,
+#bugReportForm textarea:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+#bugReportForm textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#bugReportForm input::placeholder,
+#bugReportForm textarea::placeholder {
+    color: #9aa8b8;
+}
+
+#bugReportForm button {
+    margin-top: 15px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #075a9c;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#bugReportForm button:hover {
+    background: #064778;
+    transform: translateY(-2px);
+}
+
+#bugReportForm button:active {
+    transform: translateY(0);
+}
+
+#bugReportMessage {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+}
