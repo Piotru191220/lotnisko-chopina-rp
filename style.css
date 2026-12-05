@@ -548,3 +548,107 @@ header {
         transform: translateY(0);
     }
 }
+
+
+
+
+/* INSTRUKCJA REZERWACJI LOTU */
+
+.reservation-guide {
+    margin-top: 22px;
+    padding: 22px;
+    background: #f7f9fc;
+    border: 1px solid #e1e8f0;
+    border-radius: 14px;
+}
+
+.guide-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.guide-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #e4f0fc;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.guide-heading h3 {
+    margin: 0 0 5px;
+    color: #172b4d;
+    font-size: 19px;
+}
+
+.guide-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.guide-step {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.guide-step > span {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #075a9c;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.guide-step p {
+    margin: 0;
+    color: #34445a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.guide-step code {
+    padding: 7px 12px;
+    background: #e4f0fc;
+    color: #075a9c;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.guide-tip {
+    margin-top: 25px;
+    padding: 15px;
+    background: #eaf3fc;
+    border-left: 4px solid #075a9c;
+    border-radius: 8px;
+}
+
+.guide-tip strong {
+    color: #075a9c;
+    font-size: 14px;
+}
+
+.guide-tip p {
+    margin: 7px 0 0;
+    color: #34445a;
+    font-size: 13px;
+    line-height: 1.6;
+}
