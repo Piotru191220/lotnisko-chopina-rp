@@ -250,54 +250,6 @@ document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
 
 });
 
-// =====================================
-// FORMULARZ ZGŁASZANIA BŁĘDÓW
-// =====================================
-
-const bugReportForm = document.getElementById("bugReportForm");
-
-if (bugReportForm) {
-    bugReportForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-
-        const subject = document.getElementById("bugSubject").value.trim();
-        const description = document.getElementById("bugDescription").value.trim();
-        const email = document.getElementById("bugEmail").value.trim();
-        const message = document.getElementById("bugReportMessage");
-        const button = bugReportForm.querySelector('button[type="submit"]');
-
-        if (!subject || !description) {
-            message.textContent = "Uzupełnij wymagane pola.";
-            return;
-        }
-
-        button.disabled = true;
-        button.textContent = "Wysyłanie...";
-        message.textContent = "";
-
-        try {
-await addDoc(collection(db, "zgloszenia"), {
-    subject,
-    description,
-    ...(email ? { email } : {}),
-    status: "oczekuje",
-    createdAt: serverTimestamp()
-});
-
-            message.textContent = "Dziękujemy! Zgłoszenie zostało wysłane.";
-            bugReportForm.reset();
-
-        } catch (error) {
-            console.error("Błąd wysyłania zgłoszenia:", error);
-            message.textContent = "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.";
-        } finally {
-            button.disabled = false;
-            button.textContent = "Wyślij zgłoszenie";
-        }
-    });
-}
-
-
 
 // =====================================
 // FORMULARZ ZGŁASZANIA BŁĘDÓW
