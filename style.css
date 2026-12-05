@@ -722,3 +722,16 @@ header {
 .discord-button i {
     font-size: 19px;
 }
+
+.roblox-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.roblox-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
