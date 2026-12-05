@@ -149,6 +149,10 @@ wiersz.style.fontSize = "14px";
 
 pobierzLotyPubliczne();
 
+setInterval(() => {
+    pobierzLotyPubliczne();
+}, 30000);
+
 async function pobierzOgloszeniaPubliczne() {
     const lista = document.getElementById("announcementPublicList");
 
