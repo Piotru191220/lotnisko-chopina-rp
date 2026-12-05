@@ -20,7 +20,7 @@ import {
 // KONFIGURACJA
 // =====================================
 
-const adminUID = "TUTAJ_WKLEJ_UID_ADMINA";
+const adminUID = "tpBMLNwR86XYpzQSDNRsHlZbBOA3";
 
 const staffForm = document.getElementById("staffForm");
 const staffMessage = document.getElementById("staffMessage");
