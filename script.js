@@ -296,3 +296,55 @@ await addDoc(collection(db, "zgloszenia"), {
         }
     });
 }
+
+
+
+// =====================================
+// FORMULARZ ZGŁASZANIA BŁĘDÓW
+// =====================================
+
+const bugReportForm = document.getElementById("bugReportForm");
+const bugReportMessage = document.getElementById("bugReportMessage");
+
+if (bugReportForm) {
+    bugReportForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const subject = document.getElementById("bugSubject").value.trim();
+        const description = document.getElementById("bugDescription").value.trim();
+        const email = document.getElementById("bugEmail").value.trim();
+
+        if (!subject || !description) {
+            bugReportMessage.textContent = "Uzupełnij wymagane pola.";
+            return;
+        }
+
+        const submitButton = bugReportForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = "Wysyłanie...";
+
+        bugReportMessage.textContent = "";
+
+        try {
+            await addDoc(collection(db, "zgloszenia"), {
+                nazwa: "Użytkownik strony",
+                email: email,
+                kategoria: subject,
+                opis: description,
+                status: "nowe",
+                data: serverTimestamp()
+            });
+
+            bugReportMessage.textContent = "Zgłoszenie zostało wysłane! Dziękujemy.";
+            bugReportForm.reset();
+
+        } catch (error) {
+            console.error("Błąd wysyłania zgłoszenia:", error);
+            bugReportMessage.textContent =
+                "Nie udało się wysłać zgłoszenia. Spróbuj ponownie później.";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Wyślij zgłoszenie";
+        }
+    });
+}
