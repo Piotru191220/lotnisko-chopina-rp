@@ -306,3 +306,27 @@ nav a[href="admin/"]:hover {
     font-weight: bold;
 }
 
+
+/* POPRAWIONE POŁOŻENIE MENU */
+
+header {
+    position: relative;
+}
+
+.menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-toggle {
+    margin: 10px 20px;
+}
+
+#mainNav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: 240px;
+    z-index: 9999;
+}
