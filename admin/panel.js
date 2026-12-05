@@ -77,5 +77,5 @@ document.getElementById("staffButton").addEventListener("click", () => {
 });
 
 document.getElementById("announcementsButton").addEventListener("click", () => {
-    alert("Moduł ogłoszeń przygotujemy w następnym etapie.");
+    window.location.href = "ogloszenia.html";
 });
