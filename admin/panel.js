@@ -73,7 +73,7 @@ document.getElementById("flightsButton").addEventListener("click", () => {
 });
 
 document.getElementById("staffButton").addEventListener("click", () => {
-    alert("Moduł zarządzania pracownikami przygotujemy w następnym etapie.");
+    window.location.href = "pracownicy.html";
 });
 
 document.getElementById("announcementsButton").addEventListener("click", () => {
