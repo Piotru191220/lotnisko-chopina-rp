@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zarządzanie ogłoszeniami | Lotnisko Chopina RP</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        LOTNISKO CHOPINA
+        <span>ZARZĄDZANIE OGŁOSZENIAMI</span>
+    </div>
+
+    <nav>
+        <a href="panel.html">Powrót do panelu</a>
+    </nav>
+</header>
+
+<main>
+
+    <section>
+        <h1>Zarządzanie ogłoszeniami</h1>
+        <p>Publikuj komunikaty dla pasażerów i odwiedzających lotnisko.</p>
+    </section>
+
+    <section>
+        <h2>Dodaj nowe ogłoszenie</h2>
+
+        <form id="announcementForm">
+
+            <label for="announcementTitle">Tytuł ogłoszenia</label>
+            <input
+                type="text"
+                id="announcementTitle"
+                placeholder="np. Zmiana bramki dla lotu LO123"
+                required
+            >
+
+            <label for="announcementCategory">Kategoria</label>
+            <select id="announcementCategory" required>
+                <option value="Informacja">Informacja</option>
+                <option value="Ważne">Ważne</option>
+                <option value="Utrudnienia">Utrudnienia</option>
+                <option value="Nowości">Nowości</option>
+            </select>
+
+            <label for="announcementContent">Treść ogłoszenia</label>
+            <textarea
+                id="announcementContent"
+                rows="6"
+                placeholder="Wpisz treść ogłoszenia..."
+                required
+            ></textarea>
+
+            <button type="submit" class="button">
+                Opublikuj ogłoszenie
+            </button>
+
+            <p id="announcementMessage"></p>
+
+        </form>
+    </section>
+
+    <section>
+        <h2>Opublikowane ogłoszenia</h2>
+
+        <div id="announcementList">
+            Ładowanie ogłoszeń...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Lotnisko Chopina Warszawa | RP</p>
+    <p>Panel administracyjny</p>
+</footer>
+
+<script type="module" src="ogloszenia.js"></script>
+
+</body>
+</html>
