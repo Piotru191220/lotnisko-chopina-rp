@@ -533,19 +533,17 @@ header {
 }
 
 
-/* ANIMACJA FORMULARZA */
-
 .help-card[open] #bugReportForm {
-    animation: bugFormAppear 0.3s ease;
+    animation: bugFormAppear 0.5s ease-out;
 }
 
 @keyframes bugFormAppear {
-    from {
+    0% {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(15px);
     }
 
-    to {
+    100% {
         opacity: 1;
         transform: translateY(0);
     }
