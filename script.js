@@ -214,21 +214,3 @@ document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
     });
 
 });
-
-
-/* PANEL ADMINISTRATORA */
-
-nav a[href="admin/"] {
-    background: #d99b25;
-    color: #102d50;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-nav a[href="admin/"]:hover {
-    background: #f0b83f;
-    color: #102d50;
-}
-
