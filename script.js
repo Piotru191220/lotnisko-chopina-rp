@@ -195,6 +195,10 @@ async function pobierzOgloszeniaPubliczne() {
 
 pobierzOgloszeniaPubliczne();
 
+setInterval(() => {
+    pobierzOgloszeniaPubliczne();
+}, 30000);
+
 
 // =====================================
 // NAWIGACJA
