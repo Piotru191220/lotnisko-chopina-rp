@@ -252,3 +252,49 @@ nav a[href="admin/"]:hover {
     font-size: 13px;
 }
 
+/* MENU HAMBURGER */
+
+.menu-toggle {
+    display: block;
+    background: #d99b25;
+    color: #102d50;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 26px;
+    cursor: pointer;
+    margin: 10px auto;
+}
+
+#mainNav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    background: #102d50;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+#mainNav.active {
+    display: flex;
+}
+
+#mainNav a {
+    display: block;
+    color: white;
+    padding: 13px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+#mainNav a:hover {
+    background: #244b75;
+}
+
+#mainNav a[href="admin/"] {
+    background: #d99b25;
+    color: #102d50;
+    font-weight: bold;
+}
+
