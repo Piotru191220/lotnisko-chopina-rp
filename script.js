@@ -149,6 +149,53 @@ wiersz.style.fontSize = "14px";
 
 pobierzLotyPubliczne();
 
+async function pobierzOgloszeniaPubliczne() {
+    const lista = document.getElementById("announcementPublicList");
+
+    if (!lista) return;
+
+    try {
+        const ogloszeniaQuery = query(
+            collection(db, "announcements"),
+            orderBy("createdAt", "desc")
+        );
+
+        const wynik = await getDocs(ogloszeniaQuery);
+        lista.replaceChildren();
+
+        if (wynik.empty) {
+            lista.textContent = "Brak aktualnych ogłoszeń.";
+            return;
+        }
+
+        wynik.forEach((ogloszenieDoc) => {
+            const ogloszenie = ogloszenieDoc.data();
+
+            const karta = document.createElement("article");
+            karta.className = "announcement-card";
+
+            const tytul = document.createElement("h3");
+            tytul.textContent = ogloszenie.title || "Ogłoszenie";
+
+            const kategoria = document.createElement("p");
+            kategoria.textContent = ogloszenie.category || "Informacja";
+
+            const tresc = document.createElement("p");
+            tresc.textContent = ogloszenie.content || "";
+
+            karta.append(tytul, kategoria, tresc);
+            lista.appendChild(karta);
+        });
+
+    } catch (error) {
+        console.error("Błąd pobierania ogłoszeń:", error);
+        lista.textContent = "Nie udało się pobrać ogłoszeń.";
+    }
+}
+
+pobierzOgloszeniaPubliczne();
+
+
 // =====================================
 // NAWIGACJA
 // =====================================
