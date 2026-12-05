@@ -113,9 +113,47 @@
         </details>
 
         <details class="help-card">
-            <summary>🐛 Zgłoś błąd</summary>
-            <p>Masz problem ze stroną lub grą? Skontaktuj się z administracją i opisz napotkany problem.</p>
-        </details>
+    <summary>🐛 Zgłoś błąd</summary>
+
+    <p>
+        Znalazłeś błąd na stronie? Wypełnij formularz,
+        a zgłoszenie trafi do administracji.
+    </p>
+
+    <form id="bugReportForm">
+
+        <label for="bugSubject">Temat zgłoszenia</label>
+        <input
+            type="text"
+            id="bugSubject"
+            maxlength="100"
+            placeholder="Np. Nie działa tablica odlotów"
+            required
+        >
+
+        <label for="bugDescription">Opis problemu</label>
+        <textarea
+            id="bugDescription"
+            maxlength="2000"
+            rows="5"
+            placeholder="Opisz dokładnie napotkany problem..."
+            required
+        ></textarea>
+
+        <label for="bugEmail">Adres e-mail (opcjonalnie)</label>
+        <input
+            type="email"
+            id="bugEmail"
+            maxlength="150"
+            placeholder="twoj@email.com"
+        >
+
+        <button type="submit">Wyślij zgłoszenie</button>
+
+        <p id="bugReportMessage" aria-live="polite"></p>
+
+    </form>
+</details>
 
         <details class="help-card">
             <summary>🎧 Kontakt z administracją</summary>
