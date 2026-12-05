@@ -707,10 +707,18 @@ header {
     background: #5865F2;
     color: #ffffff;
     border: 1px solid #5865F2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
 }
 
 .discord-button:hover {
     background: #4752C4;
     border-color: #4752C4;
     color: #ffffff;
+}
+
+.discord-button i {
+    font-size: 19px;
 }
