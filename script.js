@@ -208,6 +208,29 @@ setInterval(() => {
 // NAWIGACJA
 // =====================================
 
+// MENU HAMBURGER
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+        const otwarte = mainNav.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", otwarte);
+        menuToggle.textContent = otwarte ? "✕" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            mainNav.classList.remove("active");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+
 document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
 
     link.addEventListener("click", (event) => {
