@@ -300,3 +300,37 @@ if (bugReportForm) {
         }
     });
 }
+
+
+// =====================================
+// INTERAKTYWNA MAPA LOTNISKA
+// =====================================
+
+const mapPoints = document.querySelectorAll('.map-point');
+const mapInfo = document.getElementById('mapInfo');
+
+mapPoints.forEach(button => {
+    button.addEventListener('click', () => {
+        const place = button.dataset.place;
+
+        const descriptions = {
+            'Odprawa pasażerska':
+                'Tutaj pasażerowie mogą nadać bagaż i otrzymać kartę pokładową.',
+
+            'Kontrola bezpieczeństwa':
+                'W tym miejscu pasażerowie przechodzą kontrolę bezpieczeństwa.',
+
+            'Bramki odlotowe':
+                'Tutaj pasażerowie oczekują na wejście na pokład samolotu.'
+        };
+
+        mapInfo.innerHTML = `
+            <i class="fa-solid fa-location-dot"></i>
+            <strong>${place}</strong>
+            <p>${descriptions[place]}</p>
+        `;
+
+        mapPoints.forEach(point => point.classList.remove('active'));
+        button.classList.add('active');
+    });
+});
