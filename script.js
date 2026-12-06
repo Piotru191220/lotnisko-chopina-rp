@@ -336,3 +336,77 @@ mapPoints.forEach(button => {
         button.classList.add('active');
     });
 });
+
+
+
+ // =====================================
+ // SPRAWDZANIE REZERWACJI
+ // =====================================
+
+const reservationCheckForm = document.getElementById("reservationCheckForm");
+const reservationCodeInput = document.getElementById("reservationCode");
+const reservationResult = document.getElementById("reservationResult");
+
+if (reservationCheckForm && reservationCodeInput && reservationResult) {
+
+    reservationCheckForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const kod = reservationCodeInput.value.trim().toUpperCase();
+
+        reservationResult.textContent = "Sprawdzanie rezerwacji...";
+
+        if (!/^WAW-[A-F0-9]{24}$/.test(kod)) {
+            reservationResult.textContent = "Podaj prawidłowy kod rezerwacji.";
+            return;
+        }
+
+        try {
+            const rezerwacjaRef = doc(db, "rezerwacje", kod);
+            const rezerwacjaSnap = await getDoc(rezerwacjaRef);
+
+            if (!rezerwacjaSnap.exists()) {
+                reservationResult.textContent = "Nie znaleziono rezerwacji o podanym kodzie.";
+                return;
+            }
+
+            const dane = rezerwacjaSnap.data();
+
+            reservationResult.replaceChildren();
+
+            const naglowek = document.createElement("h3");
+            naglowek.textContent = "Szczegóły rezerwacji";
+            reservationResult.appendChild(naglowek);
+
+            const pola = [
+                ["Kod rezerwacji", dane.kod],
+                ["Numer lotu", dane.numerLotu],
+                ["Pasażer", dane.pasazer],
+                ["Kierunek", dane.kierunek],
+                ["Godzina odlotu", dane.godzina],
+                ["Bramka", dane.bramka],
+                ["Stanowisko odprawy", dane.stanowiskoOdprawy],
+                ["Odprawa", dane.odprawa],
+                ["Status rezerwacji", dane.status]
+            ];
+
+            pola.forEach(([etykieta, wartosc]) => {
+                const wiersz = document.createElement("p");
+                const nazwa = document.createElement("strong");
+
+                nazwa.textContent = etykieta + ": ";
+                wiersz.appendChild(nazwa);
+                wiersz.appendChild(
+                    document.createTextNode(wartosc ?? "Brak danych")
+                );
+
+                reservationResult.appendChild(wiersz);
+            });
+
+        } catch (error) {
+            console.error("Błąd sprawdzania rezerwacji:", error);
+            reservationResult.textContent =
+                "Wystąpił błąd podczas sprawdzania rezerwacji. Spróbuj ponownie.";
+        }
+    });
+}
