@@ -1,10 +1,12 @@
-
 import {
     db,
     collection,
     addDoc,
-    serverTimestamp
+    serverTimestamp,
+    doc,
+    getDoc
 } from "./js/firebase.js";
+
 
 import {
     getDocs,
