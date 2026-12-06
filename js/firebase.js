@@ -7,7 +7,9 @@ import {
     getFirestore,
     collection,
     addDoc,
-    serverTimestamp
+    serverTimestamp,
+    doc,
+    getDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -23,6 +25,13 @@ const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export { collection, addDoc, serverTimestamp };
+
+export {
+    collection,
+    addDoc,
+    serverTimestamp,
+    doc,
+    getDoc
+};
 
 console.log("Firebase połączony!");
