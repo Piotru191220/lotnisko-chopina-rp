@@ -81,6 +81,32 @@
         </div>
     </section>
 
+    
+<section id="sprawdz-rezerwacje" class="reservation-check-section">
+    <div class="section-header">
+        <h2>Sprawdź rezerwację</h2>
+        <p>Wpisz kod rezerwacji, aby sprawdzić szczegóły swojego lotu.</p>
+    </div>
+
+    <div class="reservation-check-box">
+        <form id="reservationCheckForm">
+            <label for="reservationCode">Kod rezerwacji</label>
+            <input
+                type="text"
+                id="reservationCode"
+                placeholder="Np. WAW-0076D3D5D122D791037CCF68"
+                required
+            >
+            <button type="submit" class="button">
+                Sprawdź rezerwację
+            </button>
+        </form>
+
+        <div id="reservationResult"></div>
+    </div>
+</section>
+
+
     <section id="pomoc">
         <h2>Centrum pomocy</h2>
         <p>Potrzebujesz pomocy? Wybierz odpowiednią kategorię.</p>
