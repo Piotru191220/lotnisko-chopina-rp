@@ -385,8 +385,8 @@ if (reservationCheckForm && reservationCodeInput && reservationResult) {
                 ["Kierunek", dane.kierunek],
                 ["Godzina odlotu", dane.godzina],
                 ["Bramka", dane.bramka],
-                ["Stanowisko odprawy", dane.stanowiskoOdprawy],
-                ["Odprawa", dane.odprawa],
+                ["Stanowisko odprawy", "Zobacz w wiadomości PV"],
+                ["Odprawa", "Zobacz w wiadomości PV"],
                 ["Status rezerwacji", dane.status]
             ];
 
