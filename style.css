@@ -949,3 +949,54 @@ header {
 .map-point.active i {
     color: #ffffff;
 }
+
+
+
+/* SPRAWDZANIE REZERWACJI */
+
+.reservation-check-section {
+    padding: 60px 20px;
+}
+
+.reservation-check-box {
+    max-width: 550px;
+    margin: 30px auto 0;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.reservation-check-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.reservation-check-box label {
+    font-weight: 600;
+    color: #243247;
+}
+
+.reservation-check-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dce5;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+.reservation-check-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.reservation-check-box button {
+    cursor: pointer;
+    border: none;
+}
+
+#reservationResult {
+    margin-top: 20px;
+}
