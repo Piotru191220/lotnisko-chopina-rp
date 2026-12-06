@@ -944,3 +944,8 @@ header {
         bottom: 35px;
     }
 }
+
+
+.map-point.active i {
+    color: #ffffff;
+}
