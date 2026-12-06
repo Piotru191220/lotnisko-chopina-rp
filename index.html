@@ -404,11 +404,46 @@
     </div>
 
     <div class="airport-map-container">
-        <div class="airport-map-placeholder">
-            <i class="fa-solid fa-plane"></i>
-            <h3>Mapa lotniska</h3>
-            <p>Interaktywna mapa pojawi się tutaj.</p>
-        </div>
+<div class="airport-map-placeholder airport-map">
+    <div class="map-runway">
+        <span>PAS STARTOWY</span>
+        <div class="runway-line"></div>
+    </div>
+
+    <div class="map-terminal">
+        <h3>TERMINAL</h3>
+
+        <button class="map-point" data-place="Odprawa pasażerska">
+            <i class="fa-solid fa-ticket"></i>
+            Odprawa
+        </button>
+
+        <button class="map-point" data-place="Kontrola bezpieczeństwa">
+            <i class="fa-solid fa-shield-halved"></i>
+            Kontrola bezpieczeństwa
+        </button>
+
+        <button class="map-point" data-place="Bramki odlotowe">
+            <i class="fa-solid fa-plane-departure"></i>
+            Bramki
+        </button>
+    </div>
+
+    <div class="map-apron">
+        <i class="fa-solid fa-plane"></i>
+        <span>PŁYTA POSTOJOWA</span>
+    </div>
+
+    <div class="map-parking">
+        <i class="fa-solid fa-car"></i>
+        PARKING
+    </div>
+</div>
+
+<div id="mapInfo" class="map-info">
+    <i class="fa-solid fa-circle-info"></i>
+    Kliknij punkt na mapie, aby zobaczyć informacje.
+</div>
     </div>
 </section>
 
